@@ -5,7 +5,7 @@ A frozen interactive front-end to *The CEO Pay-vs-Delivery Scorecard*, a reprodu
 - **Live tool:** https://nmairesearch.github.io/ceo-pay-scorecard/
 - **Canonical concept DOI:** https://doi.org/10.5281/zenodo.20680108
 - **Current v2.2 record:** https://doi.org/10.5281/zenodo.21863369
-- **Author:** NM AI Research, ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)
+- **Author:** NMAI Research, ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)
 - **Licence:** CC BY 4.0
 
 Parts of the text were artificially generated with AI assistance and reviewed by the author. Anthropic Opus 4.8 assisted with retrieval and drafting. OpenAI GPT-5.6 Sol checked and revised v2.2. The conflict is described below.
