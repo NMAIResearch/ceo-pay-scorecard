@@ -785,6 +785,10 @@ function render(){
     th.appendChild(document.createTextNode(' ')); th.appendChild(sp);
   });
 
+  // Ordinal ranks use descending pay; ties keep source order and missing pay is unranked.
+  const ranks = new Map([...data].filter(d=>payOf(d)!==null)
+    .sort((a,b)=>payOf(b)-payOf(a))
+    .map((d,i)=>[d,i+1]));
   const q=query.trim().toLowerCase();
   let list=data.filter(d=>{
     if(!q) return true;
@@ -795,7 +799,7 @@ function render(){
   list.sort(compare);
 
   const tb=document.getElementById('rows'); tb.innerHTML='';
-  list.forEach((d,idx)=>{
+  list.forEach(d=>{
     const tr=document.createElement('tr');
     const tsrCell = d.tsr===null ? '<span class="mut">not available</span>'
       : '<span class="badge '+(d.tsr>=0?'up':'down')+'">'+(d.tsr>=0?'+':'−')+
@@ -803,7 +807,7 @@ function render(){
     const multCell = d.mult===null ? '<span class="mut">not available</span>'
       : (d.mult<0?'<span class="neg">':'')+ d.mult.toFixed(d.mult<10?2:0)+'×'+(d.mult<0?'</span>':'');
     tr.innerHTML =
-      '<td class="num rank">'+(idx+1)+'</td>'+
+      '<td class="num rank">'+(ranks.get(d)??'<span class="mut">not available</span>')+'</td>'+
       '<td><span class="tick">'+d.ticker+'</span> <span class="name">'+(NAME[d.ticker]||'')+'</span></td>'+
       '<td>'+(d.ceo||'<span class="mut">not available</span>')+'</td>'+
       '<td class="num pay">'+fmtMoney(payOf(d))+'</td>'+
