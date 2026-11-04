@@ -119,7 +119,7 @@
     <div>
       <p style="margin:0 0 10px;font-size:13px"><a href="https://nmairesearch.github.io/" style="color:var(--accent);text-decoration:none">&larr; NMAI Research · research portfolio</a></p>
       <h1>The CEO Pay-vs-Delivery Scorecard</h1>
-      <p class="sub">What the S&amp;P 500's highest-paid CEOs <em>took</em> versus what they <em>delivered</em>: descriptive, primary-sourced, reproducible.</p>
+      <p class="sub">Granted pay, Compensation Actually Paid and shareholder return, side by side, for the S&amp;P 500: descriptive, primary-sourced, reproducible.</p>
     </div>
     <button id="themeToggle" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
       <span id="themeIcon">◑</span>
@@ -170,8 +170,8 @@
   <p class="count" id="count"></p>
 
   <div class="foot">
-    <p><b>What the toggle shows.</b> <b>Granted</b> is the Summary Compensation Table figure the press quotes. <b>Realized (CAP)</b> is Compensation Actually Paid, the SEC measure that re-marks equity to the share price; it is an accounting fair value, not cash-in-pocket. Flip the toggle and the league table reorders: that reordering is the central finding (F1).</p>
-    <p><b>Peer-relative TSR</b> is the company's cumulative total shareholder return ($100 invested at the window start) minus the <em>board's own chosen peer index</em>. A lag can mean the benchmark ran hot, not that the company cratered, e.g. semiconductor peer indices inflated by Nvidia. Green = beat the chosen peers; red = lagged them.</p>
+    <p><b>What the toggle shows.</b> <b>Granted</b> is the Summary Compensation Table figure the press quotes. <b>Realized (CAP)</b> is Compensation Actually Paid, the SEC measure that re-marks equity to the share price; it is an accounting fair value, not cash received. Flip the toggle and the ranking reorders: that reordering is the central finding (F1).</p>
+    <p><b>Peer-relative TSR</b> is the company's cumulative total shareholder return ($100 invested at the window start) minus the <em>board's own chosen peer index</em>. A lag can mean the benchmark rose sharply, e.g. semiconductor peer indices that include Nvidia: it says nothing of why. Green = beat the chosen peers; red = lagged them.</p>
     <details>
       <summary>Guardrails: read before citing</summary>
       <p style="margin-top:10px"><b>Attribution:</b> TSR is not caused by the CEO (macro, sector, luck, predecessor). This is a co-incidence of pay and peer-relative return, not causation, never read it as "overpaid." <b>CAP caveat:</b> swings with the share price; not cash received. <b>Peer-group choice is the company's own</b> and drives the gap. <b>Sample:</b> this is a 495-issuer view from 498 resolved securities in a dated 503-security universe. Five securities are explicit placeholders. The separate board-target layer contains 29 original S&amp;P 100 cases and 18 findings extensions, all primary-verified. The observed peer-beat share is 227/493, or 46.0%. No statistical baseline or causal model was run.</p>
@@ -825,7 +825,7 @@ function render(){
   const names=top.map(d=>(NAME[d.ticker]||d.ticker)+' '+fmtMoney(payOf(d))).join(' · ');
   const lead = basis==='granted'
     ? 'The press quotes <b>granted</b> pay, the Summary Compensation Table figure.'
-    : '<b>Realized (CAP)</b> re-marks equity to the share price, and the headline league table reorders.';
+    : '<b>Realized (CAP)</b> re-marks equity to the share price, and the headline ranking reorders.';
   document.getElementById('spot').innerHTML =
     lead+' Top by '+(basis==='granted'?'granted':'realized')+
     (period==='latest'?', latest FY':', available window')+': '+names+'.';
