@@ -4,11 +4,11 @@ A frozen interactive front-end to *The CEO Pay-vs-Delivery Scorecard*, a reprodu
 
 - **Live tool:** https://nmairesearch.github.io/ceo-pay-scorecard/
 - **Canonical concept DOI:** https://doi.org/10.5281/zenodo.20680108
-- **Current v2.2 record:** https://doi.org/10.5281/zenodo.21863369
+- **Current v3 record:** https://doi.org/10.5281/zenodo.24018716
 - **Author:** NMAI Research, ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)
 - **Licence:** CC BY 4.0
 
-Parts of the text were artificially generated with AI assistance and reviewed by the author. Anthropic Opus 4.8 assisted with retrieval and drafting. OpenAI GPT-5.6 Sol checked and revised v2.2. The conflict is described below.
+This work was produced through an AI-assisted workflow directed and reviewed by the author. Anthropic Opus 5.5 assisted with scope, source checks and the review of v3. OpenAI GPT-6.1 Sol drafted v3's changes, and Anthropic Opus 5.5 drafted the corrections made after them, so this text was artificially generated and was reviewed by the author before publication. Both ran as command-line agents working on local files. Moonshot Kimi K3.1 Pro, also run as a command-line agent, independently reviewed the Tesla rows and the counts that changed with them, and Google Gemini 4 Argon High, run the same way, reviewed those rows again with the rows corrected since and the texts. Earlier v2.2 assistance: Anthropic Opus 4.8 and OpenAI GPT-5.6 Sol. The conflicts are described below.
 
 ## Coverage
 
@@ -27,7 +27,7 @@ The page is self-contained. Its frozen issuer data are embedded directly from `s
 
 ## Files
 
-- `index.html`: the self-contained interactive tool archived with v2.2.
+- `index.html`: the self-contained interactive tool, with v3's data and text.
 - `scorecard_sp500.csv`: the 495-issuer frozen view with reporting windows and SEC accessions.
 - `board_targets.csv`: 47 primary-verified board-target cases.
 - `build.py`: validates the two CSV files and re-embeds `scorecard_sp500.csv` into `index.html`.
@@ -43,7 +43,7 @@ python3 build.py
 
 The script uses only the Python standard library. A successful rebuild reports 495 issuer rows and 47 primary-verified board-target rows.
 
-The full reproduction bundle, including the 2,768 populated company-year SEC spine, CEO-name backfills, universe list and `assemble_sp500.py`, is preserved in the [v2.2 Zenodo record](https://doi.org/10.5281/zenodo.21863369).
+The full reproduction bundle, including the 2,769 populated company-year SEC spine, CEO-name backfills, universe list and `assemble_sp500.py`, is preserved in the [v3 Zenodo record](https://doi.org/10.5281/zenodo.24018716).
 
 ## Guardrails and conflict
 
@@ -53,4 +53,4 @@ The full reproduction bundle, including the 2,768 populated company-year SEC spi
 - The board-target cases mix different cash and equity measures and are not a common cross-company metric.
 - The analysis is descriptive and does not issue an overpaid verdict.
 
-The author holds no direct position in any company named. A workplace defined-contribution pension may hold some names indirectly through pooled funds not directed by the author. No third party funded or directed the work. Anthropic and OpenAI are model providers and compete with some companies discussed or their products. Neither model provider is an issuer in this dataset. This is a potential conflict, not evidence that any result is wrong.
+The author holds no direct position in any company named. A workplace defined-contribution pension may hold some names indirectly through pooled funds not directed by the author. No third party funded or directed the work. Anthropic, OpenAI, Moonshot and Google supply AI models and compete with some issuers' AI products; Google's parent, Alphabet, is an issuer in this dataset. These are potential conflicts, not evidence that any result is wrong.

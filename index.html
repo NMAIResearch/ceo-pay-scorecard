@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEO Pay-vs-Delivery Scorecard: S&amp;P 500 (v2.2)</title>
+<title>CEO Pay-vs-Delivery Scorecard: S&amp;P 500 (v3)</title>
 <script>
 (function(){
   try {
@@ -126,15 +126,15 @@
       <span id="themeLabel">THEME: LIGHT</span>
     </button>
   </div>
-  <p class="stamp">Interactive front-end over the frozen v2.2 S&amp;P 500 dataset · data as of 2026-08-09 · concept record: <a href="https://doi.org/10.5281/zenodo.20680108" target="_blank" rel="noopener">DOI 10.5281/zenodo.20680108</a> · NMAI Research, ORCID 0009-0003-4213-7769 · mixed open licences</p>
-  <p class="stamp"><b>Licence:</b> this interactive and the analysis files are CC BY 4.0. <code>universe_sp500.txt</code> is CC BY-SA 4.0. <b>AI disclosure:</b> parts of this text were artificially generated with AI assistance and reviewed by the author. The model and conflict are named in the Disclosure note.</p>
+  <p class="stamp">Interactive front-end over the frozen v3 S&amp;P 500 dataset · data as of 2026-08-09 · version date 2026-11-06 · concept record: <a href="https://doi.org/10.5281/zenodo.20680108" target="_blank" rel="noopener">DOI 10.5281/zenodo.20680108</a> · NMAI Research, ORCID 0009-0003-4213-7769 · mixed open licences</p>
+  <p class="stamp"><b>Licence:</b> this interactive and the analysis files are CC BY 4.0. <code>universe_sp500.txt</code> is CC BY-SA 4.0. <b>AI assistance:</b> This work was produced through an AI-assisted workflow directed and reviewed by the author.</p>
 
   <div class="controls">
     <div class="ctl">
       <label>Pay basis</label>
       <div class="seg" id="basis">
         <button data-v="granted" class="on">Granted (headline)</button>
-        <button data-v="cap">Realized (CAP)</button>
+        <button data-v="cap">Realised (CAP)</button>
       </div>
     </div>
     <div class="ctl">
@@ -160,7 +160,7 @@
         <th data-k="ceo">CEO</th>
         <th class="num" data-k="pay" id="payhead">Pay</th>
         <th class="num" data-k="tsr" title="company available-window TSR minus the disclosed peer index, $100 base">Peer-relative TSR</th>
-        <th class="num" data-k="mult" title="realized (CAP) divided by granted pay, latest FY">Realized ÷ Granted</th>
+        <th class="num" data-k="mult" title="realised (CAP) divided by granted pay, latest FY">Realised ÷ Granted</th>
         <th class="num" data-k="target">Board target</th>
         <th data-k="flag">Note</th>
       </tr>
@@ -170,15 +170,15 @@
   <p class="count" id="count"></p>
 
   <div class="foot">
-    <p><b>What the toggle shows.</b> <b>Granted</b> is the Summary Compensation Table figure the press quotes. <b>Realized (CAP)</b> is Compensation Actually Paid, the SEC measure that re-marks equity to the share price; it is an accounting fair value, not cash received. Flip the toggle and the ranking reorders: that reordering is the central finding (F1).</p>
+    <p><b>What the toggle shows.</b> <b>Granted</b> is the Summary Compensation Table figure the press quotes. <b>Realised (CAP)</b> is Compensation Actually Paid, the SEC measure that re-marks equity to the share price; it is an accounting fair value, not cash received. Flip the toggle and the ranking reorders: that reordering is the central finding (F1).</p>
     <p><b>Peer-relative TSR</b> is the company's cumulative total shareholder return ($100 invested at the window start) minus the <em>board's own chosen peer index</em>. A lag can mean the benchmark rose sharply, e.g. semiconductor peer indices that include Nvidia: it says nothing of why. Green = beat the chosen peers; red = lagged them.</p>
     <details>
       <summary>Guardrails: read before citing</summary>
-      <p style="margin-top:10px"><b>Attribution:</b> TSR is not caused by the CEO (macro, sector, luck, predecessor). This is a co-incidence of pay and peer-relative return, not causation, never read it as "overpaid." <b>CAP caveat:</b> swings with the share price; not cash received. <b>Peer-group choice is the company's own</b> and drives the gap. <b>Sample:</b> this is a 495-issuer view from 498 resolved securities in a dated 503-security universe. Five securities are explicit placeholders. The separate board-target layer contains 29 original S&amp;P 100 cases and 18 findings extensions, all primary-verified. The observed peer-beat share is 227/493, or 46.0%. No statistical baseline or causal model was run.</p>
+      <p style="margin-top:10px"><b>Attribution:</b> TSR is not caused by the CEO (macro, sector, luck, predecessor). This is a co-incidence of pay and peer-relative return, not causation, never read it as "overpaid." <b>CAP caveat:</b> swings with the share price; not cash received. <b>Peer-group choice is the company's own</b> and drives the gap. <b>Sample:</b> this is a 495-issuer view from 498 resolved securities in a dated 503-security universe. Five securities are explicit placeholders. The separate board-target layer contains 29 original S&amp;P 100 cases and 18 findings extensions, all primary-verified. The observed peer-beat share is 227/493, or 46.0%. No statistical baseline or causal model was run. <b>Survivorship:</b> the universe is the constituent list of one dated snapshot. Companies that were in the index during a reporting window but are not in the snapshot are absent, and companies that joined the index during their window are included. The effect of this selection was not measured.</p>
     </details>
     <p><b>Verification.</b> Each row carries the SEC accession or accessions used. The 47 board-target cases have primary-verified accession, form, document, date, period and metric metadata in <code>board_targets.csv</code>. The 503-security universe is adapted from Wikipedia revision 1364118843 under CC BY-SA 4.0. Five securities are explicit placeholders. No statistical baseline or causal model was run.</p>
-    <p style="margin-top:12px"><b>Disclosure.</b> The author holds no direct position in any company named. A workplace defined-contribution pension may hold some indirectly through pooled funds, not directed by the author. No third party funded or directed this work. Anthropic Opus 4.8 assisted with retrieval and drafting. OpenAI GPT-5.6 Sol checked and revised v2.2. OpenAI is a model provider and competes with some companies discussed or their products; it is not an issuer in this dataset.</p>
-    <p><b>Reproducibility.</b> Built free from SEC EDGAR DEF 14A Pay-versus-Performance disclosures (Item 402(v)); 495 issuers and 2,768 populated company-year rows. <code>python3 assemble_sp500.py</code> uses the Python standard library. This page reads the frozen <code>scorecard_sp500.csv</code> verbatim. Row-level SEC accessions are included in the CSV.</p>
+    <p style="margin-top:12px"><b>Disclosure.</b> The author holds no direct position in any company named. A workplace defined-contribution pension may hold some indirectly through pooled funds, not directed by the author. No third party funded or directed this work. Anthropic Opus 5.5 assisted with scope, source checks and the review of v3. OpenAI GPT-6.1 Sol drafted v3's changes, and Anthropic Opus 5.5 drafted the corrections made after them, so this text was artificially generated and was reviewed by the author before publication. Both ran as command-line agents working on local files. Moonshot Kimi K3.1 Pro, also run as a command-line agent, independently reviewed the Tesla rows and the counts that changed with them, and Google Gemini 4 Argon High, run the same way, reviewed those rows again with the rows corrected since and the texts. Anthropic, OpenAI, Moonshot and Google supply AI models and compete with some issuers' AI products; Google's parent, Alphabet, is an issuer in this dataset. These are potential conflicts, not evidence that any result is wrong. Earlier v2.2 assistance: Anthropic Opus 4.8 and OpenAI GPT-5.6 Sol.</p>
+    <p><b>Reproducibility.</b> Built free from SEC EDGAR DEF 14A Pay-versus-Performance disclosures (Item 402(v)); 495 issuers and 2,769 populated company-year rows. Reporting-window coverage includes 478 rows with five fiscal-year labels and eight with four. <code>python3 assemble_sp500.py</code> uses the Python standard library. This page reads the frozen <code>scorecard_sp500.csv</code> verbatim. Row-level SEC accessions are included in the CSV.</p>
   </div>
 </div>
 
@@ -188,7 +188,7 @@ const NAME = {A:"Agilent Technologies",AAPL:"Apple",ABBV:"AbbVie",ABNB:"Airbnb",
 
 // ---- frozen data: scorecard_sp500.csv, verbatim ----
 const CSV = `ticker,issuer_cik,share_class_tickers,window_start_fy,window_end_fy,window_year_count,latest_fy,latest_ceo,latest_granted_usd,latest_cap_usd,window_granted_usd,window_cap_usd,company_tsr_idx,peer_tsr_idx,tsr_vs_peer,beat_peers,cap_to_granted_x,board_target_in_scope,board_target_stratum,board_target_featured_pct,board_target_metric_type,board_target_verification,source_accessions,flags
-TSLA,0001318605,TSLA,2020,2023,4,2023,Elon Musk,,1403000000,0,49735000000,891,209,682.0,True,,True,S&P 100 Layer A,,equity_milestone_award,PRIMARY_VERIFIED,0001104659-25-090866,EQUITY_ONLY_SCT_ZERO
+TSLA,0001318605,TSLA,2020,2024,5,2024,Elon Musk,,0,0,49735000000,1448,285,1163.0,True,,True,S&P 100 Layer A,,equity_milestone_award,PRIMARY_VERIFIED,0001104659-25-090866,EQUITY_ONLY_SCT_ZERO;MANUAL_PRIMARY_TABLE
 PLTR,0001321655,PLTR,2021,2025,5,2025,Mr. Karp,8623000,11094359597,26727584,16382762764,754.78,258.38,496.4,True,1286.6,True,S&P 100 Layer A,,no_new_CEO_incentive_award,PRIMARY_VERIFIED,0001321655-26-000019,
 AVGO,0001730168,AVGO,2021,2025,5,2025,Hock E. Tan,205278006,2267505200,491049307,4319505200,1182.35,243.37,939.0,True,11.05,True,S&P 100 Layer A,0,annual_cash_bonus_actual,PRIMARY_VERIFIED,0001193125-26-085691,
 COIN,0001679788,COIN,2021,2025,5,2025,Mr. Armstrong,9713000,37243000,32385267,1998436783,69,209,-140.0,False,3.83,True,S&P 500 findings extension,,CEO_equity_milestone_award,PRIMARY_VERIFIED,0001679788-26-000045,
@@ -296,7 +296,7 @@ GD,0000040533,GD,2021,2025,5,2025,Novakovic,25924082,51230765,117333588,20003674
 TKO,0001973266,TKO,2023,2025,3,2025,Ariel Emanuel,67361782,102000000,150403613,200000000,213.23,204.86,8.4,True,1.51,False,,,,,0001193125-26-173833,
 BLK,0002012383,BLK,2021,2025,5,2025,Mr. Fink,37749569,55823885,160771033,198690043,,,,,1.48,False,,,,,0001308179-26-000262,
 MAR,0001048286,MAR,2021,2025,5,2025,Mr. Capuano,22970926,39528666,116954190,196356029,243.83,226.6,17.2,True,1.72,False,,,,,0001140361-26-011590,CEO_TRANSITION
-MPC,0001510295,MPC,2021,2025,5,2025,"2025: Ms. Mannen•2024: Ms. Mannen (top row), who was promoted to the CEO role effective August 1, 2024, and Mr. Hennigan (bottom row), who transitioned from the CEO role to Executive Chairman on that date •2023, 2022 and 2021: Mr. Hennigan",19016261,22476265,123688461,196307908,448.38,329.43,118.9,True,1.18,False,,,,,0001510295-26-000023,CEO_TRANSITION
+MPC,0001510295,MPC,2021,2025,5,2025,,19016261,22476265,123688461,196307908,448.38,329.43,118.9,True,1.18,False,,,,,0001510295-26-000023,CEO_TRANSITION
 COR,0001140859,COR,2021,2025,5,2025,Robert P. Mauch,18256227,33887631,85852205,194974111,341.68,143.51,198.2,True,1.86,False,,,,,0001628280-26-003061,
 BAC,0000070858,BAC,2021,2025,5,2025,Brian T. Moynihan,33711521,53507725,144928087,194322711,205,196,9.0,True,1.59,False,,,,,0001193125-26-118929,
 PM,0001413329,PM,2021,2025,5,2025,Mr. Olczak,29072171,56821594,116472387,194031529,247.10,128.30,118.8,True,1.95,False,,,,,0001628280-26-021169,CEO_TRANSITION
@@ -532,7 +532,7 @@ KMB,0000055785,KMB,2021,2025,5,2025,Hsu,15320405,9210075,74826225,80593471,89.85
 PEG,0000788784,PEG,2021,2025,5,2025,Mr. LaRossa,13866735,11342953,74601985,80336646,162.8,144.69,18.1,True,0.82,False,,,,,0001193125-26-104270,CEO_TRANSITION
 SOLV,0001964738,SOLV,2024,2025,2,2025,Bryan C. Hanson,20139981,40020576,60099748,80265560,114.67,108.95,5.7,True,1.99,False,,,,,0001964738-26-000017,
 KMI,0001506307,KMI,2021,2025,5,2025,Ms. Dang,12331566,14282847,54282393,79406112,268.96,291.00,-22.0,False,1.16,False,,,,,0001506307-26-000024,CEO_TRANSITION
-CPAY,0001175454,CPAY,2021,2025,5,2025,(1)Mr. Clarke,3406867,2722552,96037360,79060447,110.30,132.06,-21.8,False,0.8,False,,,,,0001175454-26-000022,
+CPAY,0001175454,CPAY,2021,2025,5,2025,,3406867,2722552,96037360,79060447,110.30,132.06,-21.8,False,0.8,False,,,,,0001175454-26-000022,
 GWW,0000277135,GWW,2021,2025,5,2025,D.G. Macpherson,11609508,9107336,51635122,78464790,261,231,30.0,True,0.78,False,,,,,0001104659-26-025575,
 MCHP,0000827054,MCHP,2022,2026,5,2026,Steve Sanghi,40501951,47170072,102302406,78439492,92.34,256.74,-164.4,False,1.16,False,,,,,0000827054-26-000026,CEO_TRANSITION
 CCI,0001051470,CCI,2021,2025,5,2025,,18218454,8879235,123399117,78299223,70.38,126.71,-56.3,False,0.49,False,,,,,0001051470-26-000039,CEO_TRANSITION
@@ -563,7 +563,7 @@ IFF,0000051253,IFF,2021,2025,5,2025,Mr. J. Erik Fyrwald,15002866,7485213,958241
 ALB,0000915913,ALB,2021,2025,5,2025,"J. Kent Masters, Jr.",15513654,38198957,64513176,71873115,102,109,-7.0,False,2.46,False,,,,,0000915913-26-000050,
 PAYX,0000723531,PAYX,2021,2025,5,2025,John B. Gibson,8807411,16426552,58116891,71383106,251.16,186.69,64.5,True,1.87,False,,,,,0001193125-25-191789,CEO_TRANSITION
 IDXX,0000874716,IDXX,2021,2025,5,2025,Jonathan J. Mazelsky,14580122,31764374,57959891,71224949,135.34,148.36,-13.0,False,2.18,False,,,,,0000874716-26-000064,
-AVB,0000915912,AVB,2021,2025,5,2025,Value of Initial Fixed $100,9663500,1583396,65920341,70988433,134,130,4.0,True,0.16,False,,,,,0001104659-26-039943,CEO_TRANSITION
+AVB,0000915912,AVB,2021,2025,5,2025,,9663500,1583396,65920341,70988433,134,130,4.0,True,0.16,False,,,,,0001104659-26-039943,CEO_TRANSITION
 AVY,0000008818,AVY,2022,2025,4,2025,Deon Stander,9538375,6257992,56704277,70875046,127.47,101.03,26.4,True,0.66,False,,,,,0001193125-26-102965,CEO_TRANSITION
 NRG,0001013871,NRG,2021,2025,5,2025,Lawrence Coben,20131942,35537362,71664316,70805776,506.68,155.39,351.3,True,1.77,False,,,,,0001104659-26-030844,CEO_TRANSITION
 GIS,0000040704,GIS,2021,2025,5,2025,Jeffrey L. Harmening,12492830,-751091,72773467,70222779,99.81,113.32,-13.5,False,-0.06,False,,,,,0001308179-25-000581,
@@ -576,7 +576,7 @@ PPL,0000922224,PPL,2021,2025,5,2025,Mr. Sorgi,13221331,15906018,57049686,6821416
 APD,0000002969,APD,2021,2025,5,2025,,23418863,15415851,105499060,68036969,103,157,-54.0,False,0.66,False,,,,,0001308179-25-000643,CEO_TRANSITION
 CDW,0001402057,CDW,2021,2025,5,2025,Ms. Leahy,15009507,9649263,54141186,67821331,109.72,182.33,-72.6,False,0.64,False,,,,,0001308179-26-000251,
 APTV,0001521332,APTV,2021,2025,5,2025,Kevin P. Clark,19250277,24676355,86959864,67818159,58.4,170.48,-112.1,False,1.28,False,,,,,0001193125-26-108328,
-SNA,0000091440,SNA,2022,2026,4,2026,Nicholas T. Pinchuk,10138217,5967577,50547342,67566736,228.88,189.72,39.2,True,0.59,False,,,,,0000091440-26-000101,CEO_TRANSITION
+SNA,0000091440,SNA,2021,2026,5,2026,Nicholas T. Pinchuk,10138217,5967577,50547342,67566736,228.88,189.72,39.2,True,0.59,False,,,,,0000091440-26-000101,MANUAL_PRIMARY_TABLE
 ODFL,0000878927,ODFL,2021,2025,5,2025,Mr. Freeman,11615896,10595479,68438125,67002381,165,149,16.0,True,0.91,False,,,,,0000878927-26-000006,CEO_TRANSITION
 VRSK,0001442145,VRSK,2021,2025,5,2025,Lee M. Shavel,13540847,6493547,69814853,66308156,111.27,130.8,-19.5,False,0.48,False,,,,,0001193125-26-141398,CEO_TRANSITION
 VRSN,0001014473,VRSN,2021,2025,5,2025,Bidzos,15536674,24214787,63235612,66176145,113,258,-145.0,False,1.56,False,,,,,0001014473-26-000013,
@@ -659,7 +659,7 @@ ESS,0000920522,ESS,2021,2025,5,2025,Angela L. Kleiman,10096804,10260636,35349043
 KHC,0001637459,KHC,2021,2025,5,2025,Mr. Abrams-Rivera,10748810,6953641,46811289,37805483,86.97,201.42,-114.4,False,0.65,False,,,,,0001193125-26-141397,
 SJM,0000091419,SJM,2022,2026,5,2026,Mark Smucker,10935216,5746789,52139344,37717954,88.48,91.55,-3.1,False,0.53,False,,,,,0001193125-26-283858,
 JKHY,0000779152,JKHY,2021,2025,5,2025,Mr. Adelson,7016992,7009055,46870204,37289339,103.95,215.9,-112.0,False,1.0,False,,,,,0000779152-25-000079,
-SWK,0000093556,SWK,2022,2026,4,2026,,14485454,10261990,86897508,37038246,51,224,-173.0,False,0.71,False,,,,,0001140361-26-008170,CEO_TRANSITION
+SWK,0000093556,SWK,2021,2026,5,2026,,14485454,10261990,86897508,37038246,51,224,-173.0,False,0.71,False,,,,,0001140361-26-008170,CEO_TRANSITION;MANUAL_PRIMARY_TABLE
 VLTO,0001967680,VLTO,2023,2025,3,2025,Jennifer L. Honeycutt,14803238,10546320,35728507,34617250,119.12,158.59,-39.5,False,0.71,False,,,,,0001967680-26-000016,
 HRL,0000048465,HRL,2021,2025,5,2025,,7395224,3042889,48168287,34492916,55.66,103.27,-47.6,False,0.41,False,,,,,0000048465-25-000074,CEO_TRANSITION
 TDY,0001094285,TDY,2022,2025,4,2025,,4255049,3871281,38373453,33059413,132,193,-61.0,False,0.91,False,,,,,0001193125-26-104187,CEO_TRANSITION
@@ -768,7 +768,7 @@ function compare(a,b){
 
 function render(){
   // header label
-  const lab = (basis==='granted'?'Granted pay':'Realized pay (CAP)') +
+  const lab = (basis==='granted'?'Granted pay':'Realised pay (CAP)') +
               (period==='latest'?' · latest FY':' · available window');
   document.getElementById('payhead').firstChild
     ? document.getElementById('payhead').childNodes[0].nodeValue=lab+' '
@@ -825,9 +825,9 @@ function render(){
   const names=top.map(d=>(NAME[d.ticker]||d.ticker)+' '+fmtMoney(payOf(d))).join(' · ');
   const lead = basis==='granted'
     ? 'The press quotes <b>granted</b> pay, the Summary Compensation Table figure.'
-    : '<b>Realized (CAP)</b> re-marks equity to the share price, and the headline ranking reorders.';
+    : '<b>Realised (CAP)</b> re-marks equity to the share price, and the headline ranking reorders.';
   document.getElementById('spot').innerHTML =
-    lead+' Top by '+(basis==='granted'?'granted':'realized')+
+    lead+' Top by '+(basis==='granted'?'granted':'realised')+
     (period==='latest'?', latest FY':', available window')+': '+names+'.';
 }
 

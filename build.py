@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the frozen v2.2 data and embed the issuer view in index.html.
+"""Validate the frozen v3 data and embed the issuer view in index.html.
 
 Inputs:
   scorecard_sp500.csv: 495 issuer rows

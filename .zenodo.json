@@ -8,7 +8,7 @@
       "orcid": "0009-0003-4213-7769"
     }
   ],
-  "description": "An interactive, explorable front-end to the CEO Pay-vs-Delivery Scorecard: a reproducible, primary-sourced, descriptive audit of what the S&P 500's highest-paid CEOs took (granted pay vs realized Compensation Actually Paid) versus what they delivered (the board's own payout-vs-target and peer-relative shareholder return). Two views: a 495-issuer S&P 500 league table and a 47-case board-target layer. Companion to the v2.2 paper at DOI 10.5281/zenodo.21863369. Built free from SEC EDGAR Pay-versus-Performance disclosures (Item 402(v)); descriptive only, issues no overpaid verdict. CC BY 4.0.",
+  "description": "An interactive, explorable front-end to the CEO Pay-vs-Delivery Scorecard. It sets granted pay, Compensation Actually Paid and shareholder return side by side for 495 S&P 500 issuers, with the board's own payout-vs-target beside the 47 audited board-target cases: descriptive, primary-sourced, reproducible. Companion to the v3 paper at DOI 10.5281/zenodo.24018716. Built free from SEC EDGAR Pay-versus-Performance disclosures (Item 402(v)); descriptive only, issues no overpaid verdict. CC BY 4.0.",
   "keywords": [
     "executive compensation",
     "CEO pay",
@@ -23,7 +23,7 @@
   "related_identifiers": [
     {
       "relation": "isSupplementTo",
-      "identifier": "10.5281/zenodo.21863369",
+      "identifier": "10.5281/zenodo.24018716",
       "scheme": "doi"
     }
   ]
