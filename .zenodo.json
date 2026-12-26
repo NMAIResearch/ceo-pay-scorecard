@@ -1,5 +1,5 @@
 {
-  "title": "The CEO Pay-vs-Delivery Scorecard, interactive (S&P 500)",
+  "title": "CEO Pay and Share Returns at 494 S&P 500 Companies (interactive)",
   "upload_type": "software",
   "license": "CC-BY-4.0",
   "creators": [
@@ -8,7 +8,7 @@
       "orcid": "0009-0003-4213-7769"
     }
   ],
-  "description": "An interactive, explorable front-end to the CEO Pay-vs-Delivery Scorecard. It sets granted pay, Compensation Actually Paid and shareholder return side by side for 495 S&P 500 issuers, with the board's own payout-vs-target beside the 47 audited board-target cases: descriptive, primary-sourced, reproducible. Companion to the v3 paper at DOI 10.5281/zenodo.24018716. Built free from SEC EDGAR Pay-versus-Performance disclosures (Item 402(v)); descriptive only, issues no overpaid verdict. CC BY 4.0.",
+  "description": "A page that sets granted pay, compensation actually paid and shareholder return side by side for 494 companies of the S&P 500, from proxy statements filed up to 23 December 2026. It links each company to its filing. It goes with the paper, version 3.1, at DOI 10.5281/zenodo.20680108. It is descriptive and does not say that anybody is paid too much. CC BY 4.0.",
   "keywords": [
     "executive compensation",
     "CEO pay",
@@ -23,7 +23,7 @@
   "related_identifiers": [
     {
       "relation": "isSupplementTo",
-      "identifier": "10.5281/zenodo.24018716",
+      "identifier": "10.5281/zenodo.20680108",
       "scheme": "doi"
     }
   ]

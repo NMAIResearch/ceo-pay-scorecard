@@ -1,86 +1,77 @@
 #!/usr/bin/env python3
-"""Validate the frozen v3 data and embed the issuer view in index.html.
+"""Check companies.csv, compare its counts with the words on the page, and put the data into index.html.
 
-Inputs:
-  scorecard_sp500.csv: 495 issuer rows
-  board_targets.csv: 47 primary-verified cases
-Output:
-  index.html
-
-The page carries the issuer CSV inline so it works without a server. Board-target
-fields are already joined to the issuer view; board_targets.csv supplies the
-primary-source audit trail.
-"""
+usage: python3 build.py
+It stops, and writes nothing, if a line contradicts itself or the page says something other than the data. It does not compare a figure
+with a filing. Python 3 alone is enough. Written with AI assistance (Claude Opus 5.6, Anthropic)."""
 import csv
+import io
 import pathlib
 import re
+import statistics
 import sys
 
-
 HERE = pathlib.Path(__file__).resolve().parent
-HTML = HERE / "index.html"
-SCORECARD = HERE / "scorecard_sp500.csv"
-TARGETS = HERE / "board_targets.csv"
-
-REQUIRED_SCORECARD_FIELDS = {
-    "ticker",
-    "issuer_cik",
-    "window_start_fy",
-    "window_end_fy",
-    "window_year_count",
-    "latest_fy",
-    "latest_granted_usd",
-    "latest_cap_usd",
-    "tsr_vs_peer",
-    "board_target_in_scope",
-    "board_target_verification",
-    "source_accessions",
-}
+BLOCK = re.compile(r"(const CSV = `)(.*?)(`;)", re.DOTALL)
 
 
-def read_rows(path):
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+def number(s):
+    return float(s) if s else None
+
+
+def check_lines(lines):
+    """Name every line that contradicts itself."""
+    wrong, seen = [], set()
+    for r in lines:
+        who = r["tickers"]
+        if r["cik"] in seen:
+            wrong.append(f"{who}: two lines for one company")
+        seen.add(r["cik"])
+        tsr, peer, ahead = number(r["tsr"]), number(r["peer"]), number(r["ahead_by"])
+        if None in (tsr, peer, ahead) or abs(tsr - peer - ahead) > 0.0001:
+            wrong.append(f"{who}: ahead_by is not tsr less peer")
+        first, last, count = int(r["first_fiscal_year"]), int(r["fiscal_year"]), int(r["fiscal_years"])
+        if not 1 <= count <= last - first + 1:
+            wrong.append(f"{who}: {count} years from {first} to {last}")
+        if count == 1 and r["ceos_newest_year"] == "1" and r["granted_usd"] and number(r["granted_usd"]) != number(r["granted_all_years_usd"]):
+            wrong.append(f"{who}: one year, but the sum is another figure")
+        if r["accession"].replace("-", "") not in r["filing"]:
+            wrong.append(f"{who}: the address does not belong to the filing")
+        if r["filed"] <= r["year_end"]:
+            wrong.append(f"{who}: filed before the year ended")
+    return wrong
+
+
+def highest(lines, key):
+    """How many are in the highest quarter by one figure, and how many of them beat their peer index."""
+    cut = statistics.quantiles([number(r[key]) for r in lines], n=4, method="inclusive")[2]
+    top = [r for r in lines if number(r[key]) >= cut]
+    return len(top), sum(number(r["ahead_by"]) > 0 for r in top)
+
+
+def check_page(page, lines):
+    """Name every count of the page that the data do not give."""
+    paid, granted = highest(lines, "cap_all_years_usd"), highest(lines, "granted_all_years_usd")
+    want = (f"for {len(lines)} companies",
+            f'Of the {paid[0]} companies with the highest pay "actually paid", {paid[1]} beat their own peer index',
+            f"Of the {granted[0]} with the highest granted pay, {granted[1]} did",
+            f"Among all {len(lines)} it was {sum(number(r['ahead_by']) > 0 for r in lines)}")
+    return [f"index.html does not say: {w}" for w in want if w not in page]
 
 
 def main():
-    missing = [path.name for path in (HTML, SCORECARD, TARGETS) if not path.is_file()]
-    if missing:
-        sys.exit("missing required files: " + ", ".join(missing))
-
-    scorecard = read_rows(SCORECARD)
-    targets = read_rows(TARGETS)
-    scorecard_fields = set(scorecard[0]) if scorecard else set()
-    absent_fields = sorted(REQUIRED_SCORECARD_FIELDS - scorecard_fields)
-    if absent_fields:
-        sys.exit("scorecard fields missing: " + ", ".join(absent_fields))
-    if len(scorecard) != 495:
-        sys.exit(f"expected 495 issuer rows, found {len(scorecard)}")
-    if len(targets) != 47:
-        sys.exit(f"expected 47 board-target rows, found {len(targets)}")
-    unverified = [row.get("ticker", "") for row in targets if row.get("verification_status") != "PRIMARY_VERIFIED"]
-    if unverified:
-        sys.exit("board-target rows are not primary-verified: " + ", ".join(unverified))
-
-    joined = [row for row in scorecard if row.get("board_target_in_scope") == "True"]
-    if len(joined) != 47:
-        sys.exit(f"expected 47 joined board-target cases, found {len(joined)}")
-    if any(row.get("board_target_verification") != "PRIMARY_VERIFIED" for row in joined):
-        sys.exit("joined board-target verification is incomplete")
-
-    csv_text = SCORECARD.read_text(encoding="utf-8").rstrip("\n")
-    if "`" in csv_text:
-        sys.exit("scorecard_sp500.csv contains a backtick")
-    html = HTML.read_text(encoding="utf-8")
-    pattern = re.compile(r"(const CSV = `)(.*?)(`;)", re.DOTALL)
-    if len(pattern.findall(html)) != 1:
-        sys.exit("expected one const CSV block in index.html")
-    html = pattern.sub(lambda match: match.group(1) + csv_text + match.group(3), html)
-    HTML.write_text(html, encoding="utf-8")
-
-    print(f"embedded {len(scorecard)} issuer rows")
-    print(f"validated {len(targets)} primary-verified board-target rows")
-    print("wrote index.html")
+    text = (HERE / "companies.csv").read_text(encoding="utf-8").rstrip("\n")
+    page = (HERE / "index.html").read_text(encoding="utf-8")
+    lines = list(csv.DictReader(io.StringIO(text)))
+    wrong = check_lines(lines) + check_page(page, lines)
+    if re.search(r"`|\\|\$\{|</", text):
+        wrong.append("companies.csv holds a sign that would break the page")
+    if len(BLOCK.findall(page)) != 1:
+        wrong.append("index.html has no single place for the data")
+    if wrong:
+        sys.exit("nothing written:\n  " + "\n  ".join(wrong))
+    (HERE / "index.html").write_text(BLOCK.sub(lambda m: m[1] + text + m[3], page), encoding="utf-8")
+    print(f"{len(lines)} companies checked and put into index.html. The figures were not compared with the filings here.")
 
 
 if __name__ == "__main__":
