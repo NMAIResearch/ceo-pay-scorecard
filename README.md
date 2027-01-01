@@ -1,12 +1,14 @@
 # CEO Pay and Share Returns at 494 S&P 500 Companies (interactive)
 
-Look up a company in the S&P 500. The page shows the pay granted to its chief executive, the sum "actually paid" by the measure of the US Securities and Exchange Commission (SEC), and how its shares did against the peer index the company names. Each line links to the filing.
+## Summary
 
-- **Live page:** https://nmairesearch.github.io/ceo-pay-scorecard/
-- **Paper, all data and programs, all versions:** https://doi.org/10.5281/zenodo.20680108
-- **Author:** NMAI Research, ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)
+This repository holds the [interactive page](https://nmairesearch.github.io/ceo-pay-scorecard/) and build code for version 3.1 (26 December 2026; all versions https://doi.org/10.5281/zenodo.20680108; NMAI Research, ORCID [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)) comparing chief-executive granted pay and SEC "actually paid" figures against company-chosen peer-index share returns across 494 S&P 500 companies (proxy filings up to 23 December 2026). Across all 494 companies, 230 beat their peer index (46.6%): 93 of the top 124 by pay actually paid, versus 61 of the top 124 by granted pay. Pay actually paid revalues share awards with the share price (building in part of its link with returns) and is not cash received; descriptive only, for anyone checking executive-pay filings.
 
-The pay statements were filed up to 23 December 2026.
+## Use
+
+Open https://nmairesearch.github.io/ceo-pay-scorecard/ or local `index.html` (self-contained, no network). Switch between granted pay and pay actually paid, newest year or all years, sort any column, search by company, ticker or name (many executives appear by surname only, as tagged in filings; search by company or ticker), and click any line to open its SEC filing. Each view counts how many of the top quarter versus the rest beat their peer index.
+
+---
 
 ## Not a coder? Me neither
 
@@ -35,58 +37,47 @@ pages, tell me which one to open, one step at a time. At the end, tell me in one
 what you really checked.
 ```
 
-## Results
-
-- Among 494 companies, 230 beat their own peer index (46.6%).
-- Of the 124 with the highest pay actually paid over all years, 93 did.
-- Of the 124 with the highest granted pay, 61 did.
-
-Pay actually paid values share awards again as the share price moves, so part of its link with returns is built in. It is not money received. The figures do not show that pay leads to better results, or that anybody is paid too much.
-
-## Use
-
-- Switches between granted pay and pay actually paid, and between the newest year and all years of a company's table.
-- Counts, for each choice, how many of the highest quarter beat their peer index, and how many of the others.
-- Sorts by any column and finds a company, ticker or name.
-
-Many chief executives are shown by surname only, because the filings tag them so. Search by company or ticker.
-
 ## Files
 
 | File | Description |
 |---|---|
-| `index.html` | The page. It holds its data and needs no connection. |
-| `companies.csv` | One line for each of the 494 companies, with the filing behind it. |
-| `build.py` | Checks `companies.csv`, compares its counts with the words on the page, and puts the data into `index.html`. |
-| `test_build.py` | Plants wrong values in a copy and checks that `build.py` stops. |
+| `index.html`, `companies.csv` | Self-contained page and 494 company rows with filing links (`granted_usd`, `cap_usd`, plus `tsr` and `peer` for 100 dollars invested; Zenodo README explains all columns). |
+| `build.py`, `test_build.py` | Validates `companies.csv` and page counts to build `index.html`, plus fault-injection tests. |
 | `LICENSE` | CC BY 4.0. |
 
-In `companies.csv`, `granted_usd` is granted pay, `cap_usd` is pay actually paid, and `tsr` and `peer` give the value of 100 dollars in the company and in its peer index. The README in the Zenodo record explains every column.
+## Limits
 
-## Rebuild
+- Figures do not show pay causes better results or anyone is overpaid; returns depend on market, sector, earlier decisions and luck.
+- No adjustment for company size; each company picks its own peer index; firms that left the S&P 500 are excluded (which may raise the share ahead).
+
+The paper has more under "Limits".
+
+## Reproduction
 
 ```bash
 python3 build.py
 ```
 
-It needs Python 3 and nothing else. The record on Zenodo holds the 2,689 pay rows behind `companies.csv` and the program that works out the paper's figures.
+Needs Python 3 only. The Zenodo record holds the 2,689 pay rows behind `companies.csv` and the script recomputing paper figures.
 
-## Limits
+## Changes
 
-- Returns also depend on the market, the sector, earlier decisions and luck.
-- The comparison does not adjust for the size of a company.
-- Each company names its own peer index.
-- Companies that left the S&P 500 are missing, which may raise the count of companies ahead.
+Version 3 held 47 bonus-target cases (`board_targets.csv`) and this repository an older list of 29 (`curated_targets.csv`); both are removed here, while the 47 cases stay in version 3 at https://doi.org/10.5281/zenodo.24018716
 
-The paper has more under "Limits".
+## AI assistance and interests
 
-## Earlier versions
+The author directed the work and approved this version for release.
 
-Version 3 also held 47 cases of bonus and share awards set against the board's target (`board_targets.csv`), and this repository an older list of 29 of them (`curated_targets.csv`). The paper no longer uses them, and both files are gone from here. The 47 cases remain in the record of version 3, https://doi.org/10.5281/zenodo.24018716
+| Model, maker | Harness | Work done | Its maker's interest |
+|---|---|---|---|
+| Claude Opus 5.6, Anthropic | not recorded | Data collection, calculations, draft, build and test scripts | Sells AI models competing with listed companies; some listed companies hold shares in Anthropic |
+| Gemini 4 Neon, Google | not recorded | Check of the facts against the sources, final wording | Sells AI models competing with listed companies; parent Alphabet is listed here |
+| GPT-6.3 Astra, OpenAI | not recorded | Check of the finished text against its evidence | Sells AI models competing with listed companies; some listed companies hold shares in OpenAI |
+| Earlier models, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Earlier page code, rank column fix and theme updates | Sell AI models competing with listed companies; some listed companies hold shares in Anthropic or OpenAI |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | Sells AI models competing with listed companies; parent Alphabet is listed here |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Sells AI models competing with listed companies; some listed companies hold shares in Anthropic |
 
-## AI assistance and checks
-
-Written with AI assistance: Claude Opus 5.6 (Anthropic) collected the data, did the calculations and wrote the draft, and Gemini 4 Neon (Google) checked the facts against the sources and gave the text its final wording. GPT-6.3 Astra (OpenAI) checked the finished text against its evidence. All three makers sell AI models in competition with some of the companies here. Google's parent, Alphabet, is one of these companies, and others own shares in Anthropic or OpenAI. So these models are not neutral, and AI errors may survive review. The author directed the work and approved this version for release. The paper names every model that helped and the interest of its maker.
+These models are not neutral, and AI errors may survive review.
 
 The author holds no direct position in any company named. A workplace defined-contribution pension may hold some names indirectly through pooled funds not directed by the author. No third party funded or directed the work.
 
