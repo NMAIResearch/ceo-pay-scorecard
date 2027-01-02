@@ -64,18 +64,18 @@ Needs Python 3 only. The Zenodo record holds the 2,689 pay rows behind `companie
 
 Version 3 held 47 bonus-target cases (`board_targets.csv`) and this repository an older list of 29 (`curated_targets.csv`); both are removed here, while the 47 cases stay in version 3 at https://doi.org/10.5281/zenodo.24018716
 
-## AI assistance and interests
+## AI assistance
 
 The author directed the work and approved this version for release.
 
-| Model, maker | Harness | Work done | Its maker's interest |
-|---|---|---|---|
-| Claude Opus 5.6, Anthropic | not recorded | Data collection, calculations, draft, build and test scripts | Sells AI models competing with listed companies; some listed companies hold shares in Anthropic |
-| Gemini 4 Neon, Google | not recorded | Check of the facts against the sources, final wording | Sells AI models competing with listed companies; parent Alphabet is listed here |
-| GPT-6.3 Astra, OpenAI | not recorded | Check of the finished text against its evidence | Sells AI models competing with listed companies; some listed companies hold shares in OpenAI |
-| Earlier models, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Earlier page code, rank column fix and theme updates | Sell AI models competing with listed companies; some listed companies hold shares in Anthropic or OpenAI |
-| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | Sells AI models competing with listed companies; parent Alphabet is listed here |
-| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Sells AI models competing with listed companies; some listed companies hold shares in Anthropic |
+| Model, maker | Harness | Work done |
+|---|---|---|
+| Claude Opus 5.6, Anthropic | not recorded | Data collection, calculations, draft, build and test scripts |
+| Gemini 4 Neon, Google | not recorded | Check of the facts against the sources, final wording |
+| GPT-6.3 Astra, OpenAI | not recorded | Check of the finished text against its evidence |
+| Earlier models, Anthropic and OpenAI | Codex, version not recorded; in part not recorded | Earlier page code, rank column fix and theme updates |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft |
 
 These models are not neutral, and AI errors may survive review.
 
